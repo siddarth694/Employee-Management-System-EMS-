@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Register - Employee Management System</title>
+</head>
+
+<body style="
+  margin:0;
+  font-family:'Segoe UI', Arial, sans-serif;
+  height:100vh;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(124,58,237,0.18), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(34,211,238,0.15), transparent 45%),
+    linear-gradient(180deg,#020617,#000000);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+">
+
+<!-- ===== NAVBAR ===== -->
+<nav style="
+  position:sticky;
+  top:0;
+  z-index:10;
+  margin:18px;
+  padding:16px 28px;
+  border-radius:18px;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(25px);
+  border:1px solid rgba(255,255,255,0.12);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.9);
+">
+
+  <div style="display:flex;align-items:center;gap:14px;">
+    <div style="
+      width:42px;height:42px;border-radius:12px;
+      background:linear-gradient(135deg,#7c3aed,#22d3ee);
+      display:flex;align-items:center;justify-content:center;
+      color:white;font-weight:800;font-size:18px;
+      box-shadow:0 0 20px rgba(124,58,237,0.8);
+    ">EMS</div>
+
+    <div>
+      <div style="color:#f8fafc;font-size:15px;font-weight:700;">
+        Employee Management
+      </div>
+      <div style="font-size:11px;color:#94a3b8;">
+        ENTERPRISE PLATFORM
+      </div>
+    </div>
+  </div>
+
+  <a href="main.html" style="
+    padding:8px 18px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.08);
+    color:#cbd5f5;
+    font-size:12px;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.15);
+  ">← BACK</a>
+</nav>
+
+<!-- ===== MAIN ===== -->
+<div style="flex:1;display:flex;justify-content:center;align-items:center;">
+
+<form action="form" method="post" autocomplete="off" style="
+  width:900px;
+  max-width:95%;
+  padding:45px 55px;
+  border-radius:26px;
+  background:rgba(255,255,255,0.07);
+  backdrop-filter:blur(28px);
+  border:1px solid rgba(255,255,255,0.14);
+  box-shadow:0 60px 150px rgba(0,0,0,0.95);
+">
+
+<!-- HEADER -->
+<div style="text-align:center;margin-bottom:30px;">
+  <h2 style="margin:0;font-size:32px;color:#f8fafc;font-weight:800;">
+    Create Account
+  </h2>
+  <p style="margin-top:8px;font-size:14px;color:#94a3b8;">
+    Secure employee registration
+  </p>
+</div>
+
+<!-- GRID -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 26px;">
+
+<div>
+  <label style="font-size:13px;color:#cbd5f5;">Employee ID</label>
+  <input type="text" name="rid" autocomplete="off" style="
+    width:100%;margin-top:6px;padding:12px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#f8fafc;">
+</div>
+
+<div>
+  <label style="font-size:13px;color:#cbd5f5;">Username</label>
+  <input type="text" name="rnm" autocomplete="off" style="
+    width:100%;margin-top:6px;padding:12px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#f8fafc;">
+</div>
+
+<div>
+  <label style="font-size:13px;color:#cbd5f5;">Email</label>
+  <input type="email" name="rem" autocomplete="off" style="
+    width:100%;margin-top:6px;padding:12px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#f8fafc;">
+</div>
+
+<!-- PASSWORD -->
+<div style="position:relative;">
+  <label style="font-size:13px;color:#cbd5f5;">Password</label>
+
+  <input id="password" type="password" name="rpw" autocomplete="new-password" style="
+    width:100%;
+    margin-top:6px;
+    padding:12px;
+    border-radius:12px;
+    background:rgba(0,0,0,0.45);
+    border:1px solid rgba(255,255,255,0.2);
+    color:#f8fafc;
+  ">
+
+  <!-- EYE ICON (NO SIZE CHANGE) -->
+  <span onclick="togglePassword()" style="
+    position:absolute;
+    right:14px;
+    top:42px;
+    cursor:pointer;
+    color:#94a3b8;
+    font-size:16px;
+    user-select:none;
+  ">👁️</span>
+</div>
+
+<!-- ROLE -->
+<div style="grid-column:span 2;">
+  <label style="font-size:13px;color:#cbd5f5;">Role</label>
+  <select name="rrole" style="
+    width:100%;
+    margin-top:6px;
+    padding:12px;
+    border-radius:12px;
+    background:#020617;
+    border:1px solid rgba(255,255,255,0.25);
+    color:#f8fafc;
+  ">
+    <option value="user">User</option>
+    <option value="admin">Admin</option>
+  </select>
+</div>
+
+</div>
+
+<!-- ACTIONS -->
+<div style="margin-top:35px;text-align:center;">
+
+  <button style="
+    width:320px;
+    padding:14px;
+    background:linear-gradient(90deg,#7c3aed,#6366f1);
+    border:none;
+    border-radius:14px;
+    color:white;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;">
+    REGISTER
+  </button>
+
+  <div style="margin-top:18px;font-size:13px;color:#94a3b8;">
+    Already have an account?
+    <a href="login.html" style="color:#22d3ee;font-weight:600;text-decoration:none;">
+      Login
+    </a>
+  </div>
+
+</div>
+
+</form>
+</div>
+
+<!-- FOOTER -->
+<footer style="padding:18px;text-align:center;font-size:12px;color:#64748b;">
+  © EMS | Enterprise Security • Performance • Trust
+</footer>
+
+<script>
+function togglePassword() {
+  const pwd = document.getElementById("password");
+  pwd.type = pwd.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
